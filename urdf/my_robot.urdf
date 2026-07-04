@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<robot name="simple_robot">
+  <!-- ROOT FRAME (Odometry/World) -->
+  <link name="odom"/>
+  
+  
+  <!-- Joint: odom to base_link (this is where robot_calculation_node sends the transform) -->
+  <joint name="odom_to_base" type="fixed">
+    <parent link="odom"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  
+  
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.6 0.6 0.6"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0.0 0.0 1.0 1.0"/>
+      </material>
+    </visual>
+  </link>
+  
+
+  <!-- 2. CYLINDER EYE 1 (LEFT) -->
+  <link name="sensor1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.1"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- 3. CYLINDER EYE 2 (RIGHT) -->
+  <link name="sensor2">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.1"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- 4. LEFT WHEEL -->
+  <link name="wheel1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.2" length="0.2"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1.0"/>
+      </material>
+    </visual>
+  </link>
+    
+  <!-- 5. RIGHT WHEEL -->
+  <link name="wheel2">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.2" length="0.2"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- ================= JOINTS SYSTEM ================= -->
+
+  <!-- LEFT EYE JOINT -->
+  <joint name="body_to_sensor1" type="fixed">
+    <parent link="base_link"/>
+    <child link="sensor1"/>
+    <origin xyz="0.3 0.2 0.1" rpy="0 0 0"/>
+  </joint>
+
+  <!-- RIGHT EYE JOINT -->
+  <joint name="body_to_sensor2" type="fixed">
+    <parent link="base_link"/>
+    <child link="sensor2"/>
+    <origin xyz="0.3 -0.2 0.1" rpy="0 0 0"/>
+  </joint>
+
+  <!-- LEFT WHEEL JOINT -->
+  <joint name="body_to_wheel1" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel1"/>
+    <origin xyz="0.0 0.4 -0.1" rpy="1.5708 0 0"/> <!-- Tips the cylinder's native Z axle flat -->
+    <axis xyz="0 0 -1"/> <!-- Spins around its true rolling center axis -->
+  </joint>
+
+  <!-- RIGHT WHEEL JOINT -->
+  <joint name="body_to_wheel2" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel2"/>
+    <origin xyz="0.0 -0.4 -0.1" rpy="1.5708 0 0"/> <!-- Tips the cylinder's native Z axle flat -->
+    <axis xyz="0 0 -1"/> <!-- Spins around its true rolling center axis -->
+  </joint>
+
+</robot>
